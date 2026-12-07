@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="The Rights Guide — clear, honest information for immigrants, refugees, and international protection applicants living in Ireland.">
-<meta name="theme-color" content="#EFEBCE">
+<meta name="theme-color" content="#142731">
 <link rel="canonical" href="https://education.sahl.ie/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Rights Guide">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <title>The Rights Guide — Know Your Rights</title>
-<link rel="stylesheet" href="css/style.css?edition=20261207">
+<link rel="stylesheet" href="css/style.css?edition=20261207b">
 </head>
 <body>
 <a class="skip-main" href="#main-content">Skip to content</a>
@@ -26,9 +26,9 @@
 <header class="site-header">
   <div class="header-inner container">
     <a href="index.html" class="brand"><span><span class="brand-name" data-i18n="footer.title">The Rights Guide</span><span class="brand-domain">education.sahl.ie</span></span></a>
-    <button class="mobile-menu-btn" onclick="document.querySelector('.main-nav').classList.toggle('open')" aria-label="Toggle menu"><span></span><span></span></button>
+    <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="guide-nav" aria-label="Toggle menu"><span></span><span></span></button>
     <nav>
-      <ul class="main-nav">
+      <ul class="main-nav" id="guide-nav"><li><a href="https://sahl.ie/">sahl.ie</a></li>
         <li><a href="#top" data-i18n="nav.home">Home</a></li>
         <li><a href="#rights" data-i18n="nav.rights">Your Rights</a></li>
         <li><a href="#health" data-i18n="nav.health">Health</a></li>
@@ -38,13 +38,14 @@
     </nav>
   </div>
 </header>
+<p id="language-status" role="status" lang="en"></p>
 
 <main id="main-content" tabindex="-1">
   <section class="hero" id="top">
     <div class="reading">
       <h1 data-i18n="index.hero_title">Know Your Rights.<br>Find Your Support.</h1>
       <p class="lede" data-i18n="index.hero_subtitle">Clear, honest information for immigrants, refugees, and international protection applicants living in Ireland. Healthcare, housing, legal aid, employment — your rights, explained.</p>
-      <div class="ctas">
+      <div class="ctas"><a class="cta-link" href="#health" data-i18n="nav.health">Health</a>
         <a class="cta-link" href="#rights"><span data-i18n="index.cta_rights">Know Your Rights</span> <span class="arr">→</span></a>
         <a class="cta-link" href="#services"><span data-i18n="index.cta_services">Find Services</span> <span class="arr">→</span></a>
       </div>
@@ -864,11 +865,11 @@
     </div>
     <div class="footer-bottom">
       <span class="fine" data-i18n="footer.updated">Last updated: August 2026</span>
-      <span class="sig">سهل</span>
+      <a class="hub-return" href="https://sahl.ie/">sahl.ie</a>
     </div>
   </div>
 </footer>
 
-<script src="js/i18n.js?edition=20261207"></script>
+<script src="js/i18n.js?edition=20261207b"></script>
 </body>
 </html>

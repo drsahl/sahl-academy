@@ -21,33 +21,42 @@
     ],
 
     async init() {
-      // Restore saved language
-      let saved; try { saved = sessionStorage.getItem('sahl-lang'); } catch {}
-      if (saved) this.currentLang = saved;
-
-      // Load translations
-      try {
-        const res = await fetch(`js/translations/${this.currentLang}.json?edition=20261207`);
-        this.translations = await res.json();
-        this.apply();
-        this.updateDirection(this.currentLang);
-        this.buildSelector();
-      } catch (e) {
-        console.error('i18n load failed:', e);
-      }
+      let saved;
+      try { saved = sessionStorage.getItem('sahl-lang'); } catch {}
+      const requested = new URL(location.href).searchParams.get('lang');
+      const supported = code => this.availableLangs.some(lang => lang.code === code);
+      const initial = supported(requested) ? requested : supported(saved) ? saved : 'en';
+      this.buildSelector();
+      await this.setLang(initial, false);
     },
 
-    async setLang(code) {
-      if (code === this.currentLang) return;
-      this.currentLang = code;
-      try { sessionStorage.setItem('sahl-lang', code); } catch {}
+    async setLang(code, updateUrl = true) {
+      if (!this.availableLangs.some(lang => lang.code === code)) return;
+      const request = (this.requestNumber || 0) + 1;
+      this.requestNumber = request;
+      const selector = document.querySelector('.lang-selector');
+      const status = document.getElementById('language-status');
       try {
-        const res = await fetch(`js/translations/${code}.json?edition=20261207`);
-        this.translations = await res.json();
+        const res = await fetch('js/translations/' + code + '.json?edition=20261207');
+        if (!res.ok) throw new Error('Language file unavailable');
+        const translation = await res.json();
+        if (this.requestNumber !== request) return;
+        this.translations = translation;
+        this.currentLang = code;
         this.apply();
         this.updateDirection(code);
-      } catch (e) {
-        console.error('i18n switch failed:', e);
+        if (selector) selector.value = code;
+        if (status) status.textContent = '';
+        try { sessionStorage.setItem('sahl-lang', code); } catch {}
+        if (updateUrl) {
+          const url = new URL(location.href);
+          url.searchParams.set('lang', code);
+          history.replaceState(history.state, '', url);
+        }
+      } catch (error) {
+        if (this.requestNumber !== request) return;
+        if (selector) selector.value = this.currentLang;
+        if (status) status.textContent = 'The selected language could not be loaded. Please try again.';
       }
     },
 
@@ -126,5 +135,22 @@
   };
 
   window.SahlI18n = SahlI18n;
-  document.addEventListener('DOMContentLoaded', () => SahlI18n.init());
+  document.addEventListener('DOMContentLoaded', () => {
+    SahlI18n.init();
+    const toggle = document.querySelector('.mobile-menu-btn');
+    const menu = document.querySelector('.main-nav');
+    if (!toggle || !menu) return;
+    const setOpen = open => {
+      menu.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  });
 })();

@@ -416,3 +416,20 @@ section[id] { scroll-margin-top: 5rem; }
 :lang(ar) .hero h1,:lang(ar) .page-head h2,:lang(ar) .blk-title{letter-spacing:normal}
 .main-nav a{letter-spacing:.09em}
 html[dir=rtl] .main-nav a{letter-spacing:normal}
+
+/* Keep the public guide and its entry point recognisably related. */
+:root, html[dir="rtl"] { --paper:#fbfcfd; --paper-deep:#edf2f5; --ink:#142731; --forest:#142731; --forest-90:#142731; --forest-70:#4f6069; --forest-40:#536773; --forest-12:#d2dce1; --accent:#14557c; }
+.site-header { background:var(--paper); }
+.main-nav a { text-transform:none; letter-spacing:0; font-size:.9rem; }
+.brand-domain { text-transform:none; letter-spacing:.015em; font-size:.8rem; }
+.ctas { gap:.6rem 1rem; flex-wrap:wrap; }
+.hub-return { display:inline-flex;align-items:center;min-height:44px;color:var(--accent); }
+#language-status:not(:empty) { padding:.7rem var(--gutter);font-size:.95rem; }
+.mobile-menu-btn { min-width:44px;min-height:44px; }
+html[dir="rtl"] .hero h1,html[dir="rtl"] .art-title {letter-spacing:0;}
+@media(prefers-color-scheme:dark) {
+  :root,html[dir="rtl"] {color-scheme:dark;--paper:#101a20;--paper-deep:#192930;--ink:#f1f5f5;--forest:#f1f5f5;--forest-90:#e5eeef;--forest-70:#b1c0c8;--forest-40:#a5b9c4;--forest-12:#36454d;--accent:#9bcee8;}
+  .lang-selector,.skip-main {background-color:var(--paper);color:var(--ink);}
+  .strip {background:#172f40;color:#e9f2f5;} .strip a {color:#fff;}
+  .note,.cell,.sec,.page-head,.hero,.blk,.site-footer {color:var(--ink);}
+}

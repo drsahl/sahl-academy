@@ -22,12 +22,12 @@
 
     async init() {
       // Restore saved language
-      const saved = sessionStorage.getItem('sahl-lang');
+      let saved; try { saved = sessionStorage.getItem('sahl-lang'); } catch {}
       if (saved) this.currentLang = saved;
 
       // Load translations
       try {
-        const res = await fetch(`js/translations/${this.currentLang}.json`);
+        const res = await fetch(`js/translations/${this.currentLang}.json?edition=20261207`);
         this.translations = await res.json();
         this.apply();
         this.updateDirection(this.currentLang);
@@ -40,9 +40,9 @@
     async setLang(code) {
       if (code === this.currentLang) return;
       this.currentLang = code;
-      sessionStorage.setItem('sahl-lang', code);
+      try { sessionStorage.setItem('sahl-lang', code); } catch {}
       try {
-        const res = await fetch(`js/translations/${code}.json`);
+        const res = await fetch(`js/translations/${code}.json?edition=20261207`);
         this.translations = await res.json();
         this.apply();
         this.updateDirection(code);
@@ -83,6 +83,7 @@
 
     updateDirection(code) {
       const isRtl = this.rtlLangs.includes(code);
+      document.documentElement.setAttribute('lang', code);
       document.documentElement.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
       document.body.style.direction = isRtl ? 'rtl' : 'ltr';
       

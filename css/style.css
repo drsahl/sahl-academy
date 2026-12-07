@@ -5,15 +5,15 @@
    ============================================================ */
 
 :root {
-  --paper:      #EFEBCE;
-  --paper-deep: #E4DFC0;
-  --forest:     #064013;
-  --forest-90:  rgba(6,64,19,.9);
-  --forest-70:  rgba(6,64,19,.7);
-  --forest-40:  rgba(6,64,19,.4);
-  --forest-12:  rgba(6,64,19,.12);
-  --ink:        #101008;
-  --accent:     #B04A2F;
+  --paper:      #fff;
+  --paper-deep: #f5f5f7;
+  --forest:     #1d1d1f;
+  --forest-90:  rgba(29,29,31,.9);
+  --forest-70:  rgba(29,29,31,.7);
+  --forest-40:  rgba(29,29,31,.4);
+  --forest-12:  rgba(29,29,31,.12);
+  --ink:        #1d1d1f;
+  --accent:     #005fbd;
   --serif:  'EB Garamond', Georgia, serif;
   --sans:   'Inter', 'Helvetica Neue', sans-serif;
   --arabic: 'Amiri', 'EB Garamond', serif;
@@ -32,7 +32,7 @@ html[dir="rtl"] {
 html { scroll-behavior: smooth; background: var(--paper-deep); }
 
 body {
-  background: linear-gradient(178deg, var(--paper) 0%, #EAE5C8 46%, var(--paper-deep) 100%);
+  background: linear-gradient(178deg, var(--paper) 0%, #f5f5f7 46%, var(--paper-deep) 100%);
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--sans);
@@ -69,7 +69,7 @@ a { color: var(--forest); text-decoration-thickness: 1px; text-underline-offset:
    ---------------------------------------------------------- */
 .site-header {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(239,235,206,.86);
+  background: rgba(255,255,255,.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--forest-12);
@@ -97,7 +97,7 @@ nav { margin-inline-start: auto; display: flex; align-items: center; gap: 1.4rem
 .lang-selector {
   appearance: none; -webkit-appearance: none;
   border: 1px solid var(--forest-12); border-radius: 980px;
-  background: rgba(239,235,206,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 24 24' fill='none' stroke='%23064013' stroke-opacity='.55' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 13px center;
+  background: rgba(255,255,255,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-opacity='.55' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 13px center;
   padding: .42rem 2rem .42rem .95rem;
   font-family: var(--sans); font-size: .72rem; letter-spacing: .04em;
   color: var(--forest-70); cursor: pointer;
@@ -401,3 +401,18 @@ ul.tick li strong { color: var(--forest-90); font-weight: 500; }
   color: var(--forest-90);
 }
 section[id] { scroll-margin-top: 5rem; }
+
+/* Match sahl.ie’s neutral palette, native fonts and accessible controls. */
+:root,html[dir="rtl"]{--serif:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--arabic:system-ui,Tahoma,Arial,sans-serif;--forest-70:#515154;--forest-40:#646469}body{background:var(--paper);font-weight:400}.brand-name{font-weight:660;letter-spacing:-.03em}.brand-domain{letter-spacing:.05em}.hero h1,.page-head h2{font-weight:650;letter-spacing:-.055em}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #005fbd;outline-offset:3px}.main-nav a,.lang-selector{min-height:44px}.main-nav a{display:flex;align-items:center}.lang-selector{max-width:100%;font-size:.87rem}.site-header{background:rgba(255,255,255,.96)}
+@media (max-width:48rem){.site-header .header-inner{flex-wrap:wrap;gap:.45rem 1rem}.site-header nav{min-width:0}.site-header .lang-selector{font-size:.82rem}}
+
+.skip-main{position:fixed;inset-block-start:1rem;inset-inline-start:1rem;z-index:100;background:#fff;color:#005fbd;padding:.75rem 1rem;transform:translateY(-200%)}.skip-main:focus{transform:none}
+.d-row{min-width:0}.d-row>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:34rem){.d-row{display:flex;flex-direction:column;align-items:flex-start;gap:.24rem}.d-row .dnum{white-space:normal}}
+.hero h1,.art-title,.blk-title{overflow-wrap:anywhere}
+:lang(so) .hero h1,:lang(so) .art-title{font-size:clamp(2rem,7.5vw,4rem)}
+.hero{padding:clamp(2.7rem,7.5vh,4.7rem) 0 clamp(2.6rem,6.5vh,4.2rem)}
+.hero h1{font-size:clamp(2.3rem,5vw,3.55rem);max-width:16ch}
+:lang(ar) .hero h1,:lang(ar) .page-head h2,:lang(ar) .blk-title{letter-spacing:normal}
+.main-nav a{letter-spacing:.09em}
+html[dir=rtl] .main-nav a{letter-spacing:normal}
